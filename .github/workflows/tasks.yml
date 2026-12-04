@@ -20,6 +20,7 @@ jobs:
       - run: composer validate
       - run: composer config allow-plugins.typo3/class-alias-loader true
       - run: composer config allow-plugins.typo3/cms-composer-installers true
-      - run: composer require typo3/minimal="^${{ matrix.typo3 }}" --dev --no-interaction --no-progress
-      - run: composer install --no-interaction --no-progress
+      # friendsoftypo3/visual-editor does not declare PHP 8.6 yet; ignore only the php platform check there
+      - run: composer require typo3/minimal="^${{ matrix.typo3 }}" --dev --no-interaction --no-progress ${{ matrix.php == '8.6' && '--ignore-platform-req=php+' || '' }}
+      - run: composer install --no-interaction --no-progress ${{ matrix.php == '8.6' && '--ignore-platform-req=php+' || '' }}
       - run: find . -name '*.php' -not -path './vendor/*' -not -path './.git/*' -print0 | xargs -0 -n 1 php -l
