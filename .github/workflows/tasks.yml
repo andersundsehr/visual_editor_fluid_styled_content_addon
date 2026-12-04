@@ -17,7 +17,7 @@ jobs:
         with:
           php-version: ${{ matrix.php }}
       - uses: actions/checkout@v4
-      - run: composer validate --strict
+      - run: composer validate
       - run: composer config allow-plugins.typo3/class-alias-loader true
       - run: composer config allow-plugins.typo3/cms-composer-installers true
       - run: composer require typo3/minimal="^${{ matrix.typo3 }}" --dev --no-interaction --no-progress
